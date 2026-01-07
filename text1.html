@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Custom DOOM WADs</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Pixel / Classic DOOM-like font -->
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: "Press Start 2P", monospace;
+      background-color: #070707;
+      color: #f2f2f2;
+      margin: 0;
+      font-size: 12px;
+    }
+
+    header {
+      background: linear-gradient(to bottom, #8b0000, #300000);
+      padding: 20px;
+      text-align: center;
+      border-bottom: 4px solid #ffcc00;
+    }
+
+    header h1 {
+      margin: 0;
+      color: #ffcc00;
+      text-shadow: 2px 2px #000;
+    }
+
+    header p {
+      color: #ff6b6b;
+      margin-top: 10px;
+    }
+
+    main {
+      max-width: 1000px;
+      margin: auto;
+      padding: 20px;
+    }
+
+    /* Controls */
+    .controls {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .controls input,
+    .controls select {
+      font-family: inherit;
+      background-color: #111;
+      color: #ffcc00;
+      border: 3px solid #8b0000;
+      padding: 8px;
+      font-size: 10px;
+    }
+
+    /* WAD card */
+    .wad {
+      background-color: #141414;
+      border: 3px solid #8b0000;
+      margin-bottom: 20px;
+      padding: 15px;
+      display: flex;
+      gap: 15px;
+      box-shadow: inset 0 0 0 3px #000;
+    }
+
+    .wad img {
+      width: 200px;
+      border: 3px solid #ffcc00;
+      image-rendering: pixelated;
+    }
+
+    .wad h2 {
+      margin-top: 0;
+      color: #ff4444;
+      text-shadow: 1px 1px #000;
+    }
+
+    .wad p {
+      line-height: 1.6;
+    }
+
+    .wad a {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 10px 14px;
+      background-color: #8b0000;
+      color: #ffcc00;
+      text-decoration: none;
+      border: 3px solid #ffcc00;
+      box-shadow: inset 0 0 0 2px #000;
+    }
+
+    .wad a:hover {
+      background-color: #ff0000;
+    }
+
+    footer {
+      text-align: center;
+      padding: 15px;
+      background-color: #0b0b0b;
+      border-top: 4px solid #8b0000;
+      color: #888;
+      font-size: 10px;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>CUSTOM DOOM WADS</h1>
+  <p>MAPS • PLAYER SKINS • MODS</p>
+</header>
+
+<main>
+
+  <!-- Search + Filter -->
+  <div class="controls">
+    <input type="text" id="searchInput" placeholder="SEARCH WADS...">
+    <select id="filterSelect">
+      <option value="all">ALL ENGINES</option>
+      <option value="gzdoom">GZDOOM</option>
+      <option value="zandronum">ZANDRONUM</option>
+      <option value="chocolate">CHOCOLATE DOOM</option>
+    </select>
+  </div>
+
+  <!-- WADS -->
+  <div class="wad" data-engine="gzdoom zandronum">
+    <img src="images/wad1.png" alt="WAD Screenshot">
+    <div>
+      <h2>HELLBASE REDUX</h2>
+      <p>
+        A fast-paced techbase WAD with brutal combat and custom textures.
+      </p>
+      <p><strong>COMPATIBILITY:</strong> GZDoom / Zandronum</p>
+      <a href="#">DOWNLOAD WAD</a>
+    </div>
+  </div>
+
+  <div class="wad" data-engine="chocolate">
+    <img src="images/wad1.png" alt="WAD Screenshot">
+    <div>
+      <h2>INFERNAL DEPTHS</h2>
+      <p>
+        A dark hell-themed episode inspired by classic DOOM II difficulty.
+      </p>
+      <p><strong>COMPATIBILITY:</strong> Chocolate Doom</p>
+      <a href="#">DOWNLOAD WAD</a>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  © 2026 PATRICK HANNA • NOT AFFILIATED WITH ID SOFTWARE
+</footer>
+
+<script>
+  const searchInput = document.getElementById("searchInput");
+  const filterSelect = document.getElementById("filterSelect");
+  const wads = document.querySelectorAll(".wad");
+
+  function filterWads() {
+    const search = searchInput.value.toLowerCase();
+    const filter = filterSelect.value;
+
+    wads.forEach(wad => {
+      const text = wad.innerText.toLowerCase();
+      const engines = wad.dataset.engine;
+
+      const matchesSearch = text.includes(search);
+      const matchesFilter = filter === "all" || engines.includes(filter);
+
+      wad.style.display = (matchesSearch && matchesFilter) ? "flex" : "none";
+    });
+  }
+
+  searchInput.addEventListener("input", filterWads);
+  filterSelect.addEventListener("change", filterWads);
+</script>
+
+</body>
+</html>
